@@ -1,0 +1,36 @@
+{
+  "name": "md-to-form",
+  "version": "1.0.0",
+  "description": "A TypeScript library that converts markdown to HTML with special form element support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:demo": "node demo/build-demo.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "demo": "ts-node demo/demo.ts",
+    "demo:web": "pnpm run build && pnpm run build:demo && node demo/serve-demo.js",
+    "serve": "node demo/serve-demo.js"
+  },
+  "keywords": [
+    "markdown",
+    "html",
+    "forms",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^11.1.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.24",
+    "esbuild": "^0.27.3",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

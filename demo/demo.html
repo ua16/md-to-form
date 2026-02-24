@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>md-to-form Library Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .demo-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            min-height: 100px;
+        }
+
+        .output h1, .output h2, .output h3 {
+            margin: 10px 0;
+        }
+
+        .output form {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .output input, .output select, .output textarea, .output button {
+            margin: 5px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .interactive-demo {
+            margin-top: 30px;
+        }
+
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+        }
+
+        button.convert-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button.convert-btn:hover {
+            background: #5568d3;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            color: #555;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>md-to-form Library Demo</h1>
+            <p class="subtitle">Convert Markdown to HTML with Form Support</p>
+        </header>
+
+        <!-- Example 1 -->
+        <div class="demo-section">
+            <h2>Example 1: Simple Contact Form</h2>
+            <div class="example-grid">
+                <div>
+                    <span class="label">Markdown Input:</span>
+                    <div class="code-block" id="example1-input"># Contact Form
+
+Fill out the form below to get in touch with us.
+
+@form-start action="/contact" method="post"
+@input type="text" name="name" placeholder="Your Name" required
+
+@select name="subject"
+- General Inquiry
+- Technical Support
+- Sales Question
+- Feedback
+
+@textarea rows="5" cols="40" name="message" placeholder="Your message here..."
+
+@button type="submit" class="btn-primary"
+Send Message
+
+@form-end</div>
+                </div>
+                <div>
+                    <span class="label">HTML Output:</span>
+                    <div class="output" id="example1-output">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="demo-section">
+            <h2>Example 2: Registration Form</h2>
+            <div class="example-grid">
+                <div>
+                    <span class="label">Markdown Input:</span>
+                    <div class="code-block" id="example2-input"># Registration
+
+@form-start action="/register" method="post"
+@input type="text" name="username" placeholder="Username" required
+
+@input type="email" name="email" placeholder="Email" required
+
+@input type="password" name="password" placeholder="Password" required
+
+@select name="country" multiple
+- United States
+- Canada
+- United Kingdom
+- Australia
+- Germany
+
+@checkbox name="newsletter" value="yes"
+Subscribe to newsletter
+
+@button type="submit"
+Create Account
+
+@form-end</div>
+                </div>
+                <div>
+                    <span class="label">HTML Output:</span>
+                    <div class="output" id="example2-output">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="demo-section">
+            <h2>Example 3: Survey Form</h2>
+            <div class="example-grid">
+                <div>
+                    <span class="label">Markdown Input:</span>
+                    <div class="code-block" id="example3-input"># Quick Survey
+
+@form-start action="/survey" method="post"
+@select name="satisfaction"
+- Very Satisfied
+- Satisfied
+- Neutral
+- Dissatisfied
+- Very Dissatisfied
+
+@textarea rows="3" cols="30" name="comments" placeholder="Additional comments..."></textarea>
+
+@button type="submit"
+Submit Survey
+
+@form-end</div>
+                </div>
+                <div>
+                    <span class="label">HTML Output:</span>
+                    <div class="output" id="example3-output">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Demo -->
+        <div class="demo-section interactive-demo">
+            <h2>Try It Yourself</h2>
+            <p>Enter your markdown with form directives below and see the HTML output:</p>
+            <div class="editor-container">
+                <div>
+                    <span class="label">Markdown Input:</span>
+                    <textarea id="interactive-input" placeholder="Enter your markdown here..."># My Form
+
+@form-start action="/submit" method="post"
+@select name="options" multiple
+- Option 1
+- Option 2
+- Option 3
+
+@textarea rows="10" cols="20" name="message"
+
+@button type="submit"
+Click Me
+
+@form-end</textarea>
+                    <button class="convert-btn" onclick="convertInteractive()">Convert to HTML</button>
+                </div>
+                <div>
+                    <span class="label">HTML Output:</span>
+                    <div class="output" id="interactive-output">
+                        <p>Enter markdown and click "Convert to HTML" to see the result.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="interactive-error"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        let mdToHtmlFunction = null;
+
+        // Import the library (will be bundled)
+        import('../dist/browser-bundle.js')
+            .then(module => {
+                mdToHtmlFunction = module.mdToHtml;
+                
+                // Make it available globally for the interactive demo
+                window.mdToHtml = mdToHtmlFunction;
+
+                // Convert examples on page load
+                const examples = [
+                    { input: 'example1-input', output: 'example1-output' },
+                    { input: 'example2-input', output: 'example2-output' },
+                    { input: 'example3-input', output: 'example3-output' }
+                ];
+
+                async function convertExample(inputId, outputId) {
+                    const inputElement = document.getElementById(inputId);
+                    const outputElement = document.getElementById(outputId);
+                    const markdown = inputElement.textContent;
+
+                    try {
+                        const html = await mdToHtmlFunction(markdown);
+                        outputElement.innerHTML = html;
+                    } catch (error) {
+                        outputElement.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                        console.error('Conversion error:', error);
+                    }
+                }
+
+                // Convert all examples
+                examples.forEach(example => {
+                    convertExample(example.input, example.output);
+                });
+            })
+            .catch(error => {
+                console.error('Failed to load library:', error);
+                document.querySelectorAll('[id$="-output"]').forEach(el => {
+                    el.innerHTML = `<div class="error">Failed to load library. Make sure you're running this from a web server (use: pnpm run demo:web)</div>`;
+                });
+            });
+
+        // Interactive conversion function
+        window.convertInteractive = async function() {
+            if (!mdToHtmlFunction) {
+                const errorDiv = document.getElementById('interactive-error');
+                errorDiv.innerHTML = '<div class="error">Library not loaded yet. Please wait a moment and try again.</div>';
+                return;
+            }
+
+            const input = document.getElementById('interactive-input').value;
+            const output = document.getElementById('interactive-output');
+            const errorDiv = document.getElementById('interactive-error');
+            
+            errorDiv.innerHTML = '';
+            output.innerHTML = '<div class="loading">Converting...</div>';
+
+            try {
+                const html = await mdToHtmlFunction(input);
+                output.innerHTML = html;
+            } catch (error) {
+                output.innerHTML = '';
+                errorDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                console.error('Conversion error:', error);
+            }
+        };
+    </script>
+</body>
+</html>
